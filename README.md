@@ -12,6 +12,7 @@ This repository stores my assignments for BDA400. Each assignment has its own fo
 | [`A02/`](A02/) | Assignment 2 - Technical Analysis using R, Preliminary Stage | Import stock data with `quantmod`, compute statistics, display data and charts |
 | [`A03/`](A03/) | Assignment 3 - Prompting R Functions with AI | AI-assisted outlier-removal function, debugging, 24 tests and reflection |
 | [`A04/`](A04/) | Assignment 4 - Ask AI: Clean This Dataset with R and dplyr | dplyr cleaning of a messy sales file, before/after log, data quality issues |
+| [`A05/`](A05/) | Assignment 5 - Technical Analysis using R, Development Phase | SMA, EMA, MACD, stdev, linreg, RSI, Stochastic RSI, crossover/crossunder in base R; 48 tests; filters and trading rules |
 
 ## Requirements
 

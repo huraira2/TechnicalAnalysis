@@ -1,0 +1,112 @@
+=== Course examples (outputs) ===
+
+sma(data, period = 3): 
+[1] 12.33333 15.66667 17.66667 20.00000 21.66667 23.66667 23.33333
+
+ema(data, period = 3): 
+[1] 10.00000 11.00000 13.00000 16.50000 17.25000 19.62500 22.31250 23.15625
+[9] 22.07812
+
+macd(data, short_period = 3, long_period = 5, signal_period = 2): 
+$macd_line
+[1] 0.0000000 0.8333333 1.8055556 2.6620370 3.3371914 3.8393776 4.2002100
+
+$signal_line
+[1] 0.0000000 0.5555556 1.3888889 2.2376543 2.9706790 3.5498114 3.9834105
+
+$histogram
+[1] 0.0000000 0.2777778 0.4166667 0.4243827 0.3665123 0.2895662 0.2167996
+
+
+stdev(data): 
+[1] 4.946629
+
+linreg(data, regressionLength = 5, regressionOffset = 1): 
+$slope
+[1] 2.1
+
+$intercept
+[1] 17
+
+$predicted_values
+[1] 19.1 21.2 23.3 25.4
+
+
+rsi(data, period = 5): 
+ [1]       NA       NA       NA       NA       NA 50.52632 68.92562 71.83521
+ [9] 78.21079 66.85966
+
+stoch_rsi(data, period = 14, k_period = 3, d_period = 3)  [10 prices < 14 -> NA]: 
+$k_line
+[1] NA
+
+$d_line
+[1] NA
+
+
+stoch_rsi(data, period = 5, k_period = 3, d_period = 3): 
+$k_line
+[1] 0.4781042 0.8114375 0.7865625
+
+$d_line
+[1] 0.6920347
+
+
+crossover(arr1, arr2): 
+[1] "None" "None" "None" "Up"   "None" "None" "None" "None" "None"
+
+crossunder(arr1, arr2): 
+[1] "None"  "False" "False" "False" "False" "False" "False" "False" "False"
+
+=== Tests ===
+[PASS] sma: hand values (37, 47, 53, 60, 65, 71, 70) / 3
+[PASS] sma: length = n - period + 1
+[PASS] sma: period = 1 returns the data
+[PASS] sma: period = n returns the mean
+[PASS] sma: error when data is shorter than period
+[PASS] sma: equals TTR::SMA (non-NA part)
+[PASS] ema: first value = first data point (10)
+[PASS] ema: second value = (12 - 10) * 0.5 + 10 = 11
+[PASS] ema: third value = (15 - 11) * 0.5 + 11 = 13
+[PASS] ema: same length as data
+[PASS] ema: constant series stays constant
+[PASS] ema: equals TTR::EMA seeded with the first value
+[PASS] macd: macd_line = ema(3) - ema(5)
+[PASS] macd: signal_line = ema(macd_line, 2)
+[PASS] macd: histogram = macd_line - signal_line
+[PASS] macd: returns macd_line, signal_line, histogram
+[PASS] macd: rising prices give a positive MACD line
+[PASS] macd: equals the difference of two TTR EMAs
+[PASS] macd: signal equals TTR EMA of the MACD line
+[PASS] stdev: equals sd(x) * sqrt((n - 1) / n)
+[PASS] stdev: hand value sqrt(220.2222 / 9) = 4.946629
+[PASS] stdev: constant data gives 0
+[PASS] stdev: c(2, 4, 4, 4, 5, 5, 7, 9) gives exactly 2
+[PASS] linreg: uses data[5:8] and predictions equal lm() fitted values
+[PASS] linreg: slope equals lm()
+[PASS] linreg: intercept equals lm()
+[PASS] linreg: offset 0 over all data equals lm()
+[PASS] linreg: perfect line y = 2x + 1 gives slope 2, intercept 1
+[PASS] linreg: error when length > n
+[PASS] linreg: error when offset >= length
+[PASS] rsi: first 5 values are NA
+[PASS] rsi: value 6 matches the hand calculation
+[PASS] rsi: all values between 0 and 100
+[PASS] rsi: only gains gives 100
+[PASS] rsi: only losses gives 0
+[PASS] rsi: too little data gives NA (with a warning)
+[PASS] rsi: converges to TTR::RSI (difference < 0.01 after day 115)
+       max |rsi - TTR::RSI|: days 15-35 = 8.9182, days 115-300 = 0.005379
+[PASS] stoch_rsi: k_line = sma(min-max scaled RSI, 3)
+[PASS] stoch_rsi: d_line = sma(k_line, 3)
+[PASS] stoch_rsi: values between 0 and 1
+[PASS] stoch_rsi: course example (period 14, 10 prices) returns NA with a warning
+[PASS] crossover: course example gives Up at point 4 only
+[PASS] crossover: Down when arr1 falls below arr2
+[PASS] crossover: error on different lengths
+[PASS] crossunder: course example has no crossunder
+[PASS] crossunder: True when arr1 crosses under arr2
+[PASS] crossunder: error on different lengths
+[PASS] crossunder True exactly where crossover is Down
+
+=== 48 passed, 0 failed ===

@@ -1,0 +1,70 @@
+=== 1. Data frames ===
+AAPL   478 rows  2025-01-02 to 2026-11-27
+MSFT   478 rows  2025-01-02 to 2026-11-27
+GOOGL  478 rows  2025-01-02 to 2026-11-27
+AMZN   478 rows  2025-01-02 to 2026-11-27
+NVDA   478 rows  2025-01-02 to 2026-11-27
+
+First rows of AAPL:
+  Symbol       Date   Open   High    Low  Close   Volume Adjusted
+1   AAPL 2025-01-02 248.93 249.10 241.82 243.85 55740700 241.9093
+2   AAPL 2025-01-03 243.36 244.18 241.89 243.36 40244100 241.4232
+3   AAPL 2025-01-06 244.31 247.33 243.20 245.00 45045600 243.0502
+4   AAPL 2025-01-07 242.98 245.55 241.35 242.21 40856000 240.2824
+5   AAPL 2025-01-08 241.92 243.71 240.05 242.70 37628900 240.7685
+
+=== 3. Filters ===
+Time period filter: NVDA Q3 2026 has 64 trading days, close 197.58 -> 228.38
+Time frame filter: MSFT 478 daily bars -> 100 weekly bars; weekly RSI(14) now 52.6
+Data source filter: AAPL SMA20 of Close 349.15 vs of (High+Low)/2 349.16
+
+=== 4. Screen (latest day) ===
+ Symbol       Date  Close  SMA20  SMA50 RSI14 MACD_Hist StochK Vol20 Slope_per_day Slope_pct Uptrend Not_Overbought Momentum_Up Rising_Line
+   AAPL 2026-11-27 358.54 349.15 343.48  60.2     0.214  0.652  1.75         0.474     0.139    TRUE           TRUE        TRUE        TRUE
+   AMZN 2026-11-27 254.12 257.70 255.17  48.6    -1.535  0.389  2.85         0.089     0.035   FALSE           TRUE       FALSE        TRUE
+  GOOGL 2026-11-27 274.96 282.61 316.79  38.3     0.785  0.255  2.37        -1.386    -0.432   FALSE           TRUE        TRUE       FALSE
+   MSFT 2026-11-27 492.85 515.27 519.45  40.4    -3.713  0.299  2.40         0.270     0.052   FALSE           TRUE       FALSE        TRUE
+   NVDA 2026-11-27 150.49 169.32 202.28  38.1    -0.092  0.359  8.49        -1.331    -0.649   FALSE           TRUE       FALSE       FALSE
+ Passes_Screen
+          TRUE
+         FALSE
+         FALSE
+         FALSE
+         FALSE
+
+Stocks passing all four criteria: AAPL 
+
+=== 5. Trades from the rules ===
+ Symbol   Buy_Date    Buy  Sell_Date   Sell Return_pct Status
+   AAPL 2025-06-06 203.92 2025-06-16 198.42      -2.70 Closed
+   AAPL 2025-07-11 211.16 2026-01-07 260.33      23.29 Closed
+   AAPL 2026-02-23 266.18 2026-03-18 249.94      -6.10 Closed
+   AAPL 2026-04-23 273.43 2026-07-07 310.66      13.62 Closed
+   AAPL 2026-07-09 316.22 2026-08-26 313.45      -0.88 Closed
+   AAPL 2026-09-15 331.34 2026-11-27 358.54       8.21   Open
+   MSFT 2025-10-08 524.85 2025-11-19 487.12      -7.19 Closed
+   MSFT 2026-04-27 424.82 2026-06-22 367.34     -13.53 Closed
+  GOOGL 2025-05-19 166.54 2025-09-24 247.14      48.40 Closed
+  GOOGL 2026-04-21 332.29 2026-05-18 396.94      19.46 Closed
+  GOOGL 2026-08-27 340.65 2026-08-31 339.35      -0.38 Closed
+  GOOGL 2026-10-13 353.78 2026-10-26 316.80     -10.45 Closed
+   AMZN 2025-05-16 205.59 2025-10-06 220.90       7.45 Closed
+   AMZN 2025-11-06 243.04 2025-12-12 226.19      -6.93 Closed
+   AMZN 2026-01-14 236.65 2026-02-11 204.08     -13.76 Closed
+   AMZN 2026-08-04 277.42 2026-09-22 254.98      -8.09 Closed
+   AMZN 2026-10-28 254.60 2026-11-27 254.12      -0.19   Open
+   NVDA 2025-10-03 187.62 2025-12-02 181.46      -3.28 Closed
+   NVDA 2026-01-15 187.05 2026-03-02 182.48      -2.44 Closed
+   NVDA 2026-03-06 177.82 2026-03-10 184.77       3.91 Closed
+   NVDA 2026-04-22 202.50 2026-06-24 199.00      -1.73 Closed
+   NVDA 2026-08-06 218.99 2026-10-30 204.64      -6.55 Closed
+
+Strategy vs buy-and-hold (compounded trade returns):
+ Symbol Trades Wins Strategy_pct BuyHold_pct
+   AAPL      6    3        37.27       47.03
+   MSFT      2    0       -19.75       17.74
+  GOOGL      4    2        58.15       45.15
+   AMZN      5    1       -20.88       15.39
+   NVDA      5    1        -9.96        8.81
+
+Charts and CSV files written to the output/ folder.
