@@ -10,6 +10,7 @@ This repository stores my assignments for BDA400. Each assignment has its own fo
 |--------|------------|-------------|
 | [`A01/`](A01/) | Assignment 1 - Markdown Buddy | AI-assisted README and R Markdown documentation |
 | [`A02/`](A02/) | Assignment 2 - Technical Analysis using R, Preliminary Stage | Import stock data with `quantmod`, compute statistics, display data and charts |
+| [`A03/`](A03/) | Assignment 3 - Prompting R Functions with AI | AI-assisted outlier-removal function, debugging, 24 tests and reflection |
 
 ## Requirements
 
