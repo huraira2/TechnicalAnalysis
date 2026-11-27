@@ -1,0 +1,8 @@
+BDA400 Assignment 4 - Reflection
+Paramjeet Singh (664430351) - November 28, 2026
+
+AI Assistance Declaration: I used Claude (Anthropic, Opus 5.5) for suggesting data cleaning steps and drafting dplyr code. Prompts used: see singh_paramjeet_appendix_prompts.md. I verified outputs using before/after summaries, stopifnot() checks and an Excel recount. All final calculations are done by myself. I am responsible for the accuracy and originality of this work.
+
+Reflection
+
+The AI was helpful for the overall order of steps, such as running distinct() first and combining text fixes into one mutate(). Its first code was inaccurate because it used CustomerID, Region and Revenue, which my file does not have, so it failed with "object not found". Its percentile filter also crashed on NA values and still kept quantities of -5 and 0, and it suggested median imputation, which would invent sales. I learned that AI code must be checked against names(), summary() and real counts, not just run once. My Excel recount first gave 350 rows instead of 351, which showed me how a small rule difference changes results. Next time I will paste names() and summary() into my first prompt and state the business rules, such as no imputation and valid price ranges.

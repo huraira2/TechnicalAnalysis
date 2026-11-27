@@ -1,0 +1,170 @@
+BDA400 Assignment 4 - Before / After Log | Paramjeet Singh (664430351)
+Run at 2026-11-28 00:40 | R version 4.6.1 (2026-06-24 ucrt) | dplyr 1.2.1 
+
+========================================================================
+ BEFORE CLEANING - structure and summary
+========================================================================
+Rows: 610
+Columns: 5
+$ OrderID  <int> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18…
+$ Product  <chr> "Thingamajig", "Widget", "Thingamajig", "Thingamajig", "Widge…
+$ Quantity <int> 5, 15, 3, 25, 3, 15, 30, NA, 3, NA, 15, NA, 3, 0, 0, 1000, NA…
+$ Price    <dbl> 120.30, 82.81, 15.68, 70.36, 161.56, 5.90, 70.03, 82.64, 109.…
+$ Customer <chr> "eve", "alice", "georgia", "charlie", "frank", "eve", "eve", …
+    OrderID           Product       Quantity           Price       
+ Min.   :  1.0   Length   :610   Min.   :  -5.00   Min.   :  5.90  
+ 1st Qu.:152.2   N.unique :  4   1st Qu.:   2.50   1st Qu.: 50.09  
+ Median :301.5   N.blank  : 49   Median :  15.00   Median :102.23  
+ Mean   :301.4   Min.nchar:  0   Mean   :  58.93   Mean   :104.90  
+ 3rd Qu.:451.8   Max.nchar: 11   3rd Qu.:  25.00   3rd Qu.:154.76  
+ Max.   :600.0                   Max.   :1000.00   Max.   :300.00  
+                                 NAs    :95                        
+      Customer  
+ Length   :610  
+ N.unique :  8  
+ N.blank  :  0  
+ Min.nchar:  3  
+ Max.nchar:  7  
+                
+                
+
+========================================================================
+ BEFORE CLEANING - data quality checks
+========================================================================
+Rows                         : 610 
+Missing values per column    :
+ OrderID  Product Quantity    Price Customer 
+       0        0       95        0        0 
+Blank text values per column :
+ OrderID  Product Quantity    Price Customer 
+       0       49        0        0        0 
+Exact duplicate rows         : 9 
+Duplicate OrderIDs           : 10 
+
+Product labels:
+
+                 Gadget Thingamajig      Widget 
+         49         184         183         194 
+
+Customer labels:
+
+  alice     bob charlie   david     eve   frank georgia  hannah 
+     76      90      65      80      79      81      72      67 
+
+Quantity values:
+
+  -5    0    2    3    5   10   15   20   25   30  100 1000 <NA> 
+  37   44   48   36   38   53   56   38   38   52   55   20   95 
+
+Prices above 200:
+
+300 
+ 10 
+
+OrderIDs that appear twice with DIFFERENT values:
+  OrderID Product Quantity  Price Customer
+1     265  Gadget     1000 158.34   hannah
+2     265  Gadget       25 158.34   hannah
+
+========================================================================
+ AI v1 code run on the real data
+========================================================================
+ERROR: ℹ In argument: `!is.na(CustomerID)`.
+Caused by error:
+! object 'CustomerID' not found 
+Cause: the dataset has no CustomerID / Region / Revenue columns. The AI
+ followed the wording of the prompt instead of the real column names.
+
+AI v2 percentile filter on raw data -> ERROR: ℹ In argument: `&...`. Caused by error in `quantile.default()`: ! missing values and NaN's not allowed if 'na.rm' is FALSE 
+Even with na.rm = TRUE it keeps 503 rows, still including 75 rows with Quantity <= 0 and 4 rows with Price 300 -> rejected.
+
+========================================================================
+ AFTER CLEANING - structure and summary
+========================================================================
+Rows: 351
+Columns: 6
+$ OrderID  <int> 1, 2, 3, 4, 5, 6, 7, 9, 11, 13, 18, 19, 20, 22, 24, 25, 26, 2…
+$ Product  <chr> "Thingamajig", "Widget", "Thingamajig", "Thingamajig", "Widge…
+$ Quantity <int> 5, 15, 3, 25, 3, 15, 30, 3, 15, 3, 25, 30, 30, 10, 3, 2, 30, …
+$ Price    <dbl> 120.30, 82.81, 15.68, 70.36, 161.56, 5.90, 70.03, 109.79, 72.…
+$ Customer <chr> "Eve", "Alice", "Georgia", "Charlie", "Frank", "Eve", "Eve", …
+$ Revenue  <dbl> 601.50, 1242.15, 47.04, 1759.00, 484.68, 88.50, 2100.90, 329.…
+    OrderID           Product       Quantity         Price       
+ Min.   :  1.0   Length   :351   Min.   : 2.00   Min.   :  5.90  
+ 1st Qu.:152.5   N.unique :  4   1st Qu.: 5.00   1st Qu.: 50.12  
+ Median :299.0   N.blank  :  0   Median :15.00   Median :110.62  
+ Mean   :299.8   Min.nchar:  6   Mean   :14.15   Mean   :105.68  
+ 3rd Qu.:445.0   Max.nchar: 11   3rd Qu.:25.00   3rd Qu.:155.58  
+ Max.   :599.0                   Max.   :30.00   Max.   :199.60  
+      Customer      Revenue      
+ Length   :351   Min.   :  15.1  
+ N.unique :  8   1st Qu.: 349.1  
+ N.blank  :  0   Median : 914.5  
+ Min.nchar:  3   Mean   :1499.0  
+ Max.nchar:  7   3rd Qu.:2469.4  
+                 Max.   :5698.5  
+
+========================================================================
+ BEFORE vs AFTER comparison
+========================================================================
+                   Check                     Before
+                    Rows                        610
+ NA values (all columns)                         95
+           Blank Product                         49
+      Duplicate OrderIDs                         10
+            Quantity min                         -5
+            Quantity max                       1000
+               Price max                        300
+ Distinct Product labels /Gadget/Thingamajig/Widget
+         Customer casing                 lower case
+                             After
+                               351
+                                 0
+                                 0
+                                 0
+                                 2
+                                30
+                             199.6
+ Gadget/Thingamajig/Unknown/Widget
+                        Title Case
+
+Quantity fence (Q3 + 1.5*IQR on valid quantities): 67.5 
+Rows flagged by each rule (a row can fail more than one rule):
+exact_duplicates missing_quantity zero_or_negative quantity_outlier 
+               9               94               79               74 
+       price_300 
+              10 
+
+Product labels after:
+
+     Gadget Thingamajig     Unknown      Widget 
+        105         105          25         116 
+
+Customer labels after:
+
+  Alice     Bob Charlie   David     Eve   Frank Georgia  Hannah 
+     50      51      42      40      54      38      40      36 
+
+Total revenue (clean): 526,162.6 
+Revenue by product:
+      Product orders units  revenue
+1      Gadget    105  1397 157699.5
+2 Thingamajig    105  1559 169345.5
+3     Unknown     25   306  30978.6
+4      Widget    116  1706 168139.0
+
+========================================================================
+ VERIFICATION CHECKS
+========================================================================
+  [PASS] No missing values in any column
+  [PASS] No blank Product names
+  [PASS] Every OrderID appears once
+  [PASS] No exact duplicate rows
+  [PASS] Quantity between 1 and 67.5
+  [PASS] Price between 0 and 200
+  [PASS] Customer names in Title Case
+  [PASS] Revenue = Quantity * Price
+  [PASS] OrderID 265 kept with Quantity 25
+  [PASS] Clean rows are a subset of raw OrderIDs
+
+All 10 checks passed. Clean file: sales_data_clean.csv ( 351 rows )
