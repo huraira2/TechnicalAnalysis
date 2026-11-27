@@ -1,0 +1,17 @@
+"region","category","orders","units_sold","total_revenue","avg_order"
+"East","Electronics",23,157,38636.81,1679.86
+"South","Electronics",24,153,37776.11,1574
+"West","Electronics",24,149,37500.68,1562.53
+"North","Electronics",22,114,29177.51,1326.25
+"East","Home",29,168,13453.12,463.9
+"North","Home",22,124,10142.53,461.02
+"West","Home",23,125,10073.54,437.98
+"South","Home",15,94,7670.58,511.37
+"East","Clothing",25,154,6910.69,276.43
+"West","Clothing",25,146,6666.68,266.67
+"South","Clothing",21,112,5343.59,254.46
+"North","Clothing",19,95,4214.78,221.83
+"West","Grocery",27,176,2137.27,79.16
+"North","Grocery",23,134,1601.77,69.64
+"East","Grocery",23,123,1418.02,61.65
+"South","Grocery",15,45,507.83,33.86

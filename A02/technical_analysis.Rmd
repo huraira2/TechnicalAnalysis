@@ -1,0 +1,113 @@
+---
+title: "Technical Analysis using R - Preliminary Stage"
+subtitle: "BDA400 Assignment 2"
+author: "Paramjeet Singh (Student ID: 664430351)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: flatly
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 10, fig.height = 5.5)
+```
+
+# Load the Functions
+
+All functions (`load_stock_data()`, `calculate_statistics()`, display and
+plotting utilities) live in `technical_analysis.R`. Sourcing the file loads the
+packages (`quantmod`, `TTR`, `xts`, `zoo`) and the configuration.
+
+```{r source}
+source("technical_analysis.R")
+str(CONFIG)
+```
+
+# Portfolio Configuration
+
+```{r portfolio}
+cat(readLines("portfolio.txt"), sep = "\n")
+symbols <- read_portfolio()
+symbols
+```
+
+# Import Stock Data
+
+`load_stock_data()` reads `portfolio.txt` and downloads daily OHLCV data from
+Yahoo Finance with `quantmod::getSymbols()`. Each stock is stored as its own
+data frame inside a named list.
+
+```{r load}
+stocks <- load_stock_data()
+names(stocks)
+sapply(stocks, nrow)
+str(stocks$AAPL)
+```
+
+# Compute Statistics
+
+`calculate_statistics()` computes the 20- and 50-day simple moving averages,
+mean, median, mode, standard deviation, min/max, average volume and the
+volatility of daily returns for each stock.
+
+```{r stats}
+stats     <- calculate_all_statistics(stocks)
+stats_tbl <- statistics_table(stats)
+knitr::kable(stats_tbl, caption = "Statistics of daily closing price")
+```
+
+# Display the Data
+
+## Data frames
+
+```{r display-data, results='asis'}
+for (s in names(stocks)) {
+  cat("\n\n###", s, "\n\n")
+  d <- stats[[s]]$data
+  print(knitr::kable(tail(d, 5), digits = 2, row.names = FALSE,
+                     caption = paste(s, "- last 5 trading days")))
+}
+```
+
+## Quote summaries (Yahoo Finance style)
+
+```{r quote}
+for (s in names(stocks)) display_quote_summary(stocks[[s]], s)
+```
+
+# Visualisations
+
+## Candlestick charts with SMA and volume
+
+```{r candles, fig.height=6}
+for (s in names(stocks)) plot_candlestick(stats[[s]]$data, s)
+```
+
+## Closing price with moving averages
+
+```{r price-ma}
+for (s in names(stocks)) plot_price_ma(stats[[s]]$data, s)
+```
+
+## Portfolio performance
+
+```{r performance}
+plot_portfolio_performance(stocks)
+```
+
+## Mean, median and mode
+
+```{r stats-chart}
+plot_statistics(stats_tbl)
+```
+
+# Session Info
+
+```{r session}
+sessionInfo()
+```
