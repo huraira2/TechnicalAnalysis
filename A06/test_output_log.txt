@@ -1,0 +1,48 @@
+Loading required package: shiny
+Registered S3 method overwritten by 'quantmod':
+  method            from
+  as.zoo.data.frame zoo 
+=== STEP 1: data collection ===
+[PASS] local CSV cache returns AAPL data
+[PASS] columns are Open/High/Low/Close/Volume/Adjusted
+[PASS] no missing prices after cleaning
+[PASS] unknown symbol gives a clear message instead of an error
+[PASS] invalid characters are rejected
+[PASS] a missing close is filled by na.locf
+[PASS] weekly bars: about 1/5 of the daily bars
+[PASS] monthly bars: 23 months
+[PASS] weekly high = max of the daily highs in that week
+
+=== STEP 3: indicators ===
+[PASS] SMA 20 equals TTR::SMA
+[PASS] RSI between 0 and 100
+[PASS] MACD histogram = MACD - signal
+[PASS] Bollinger: lower < middle < upper
+
+=== STEP 4: trading rules ===
+[PASS] every Buy is on an 'Up' crossover from my A05 crossover()
+[PASS] every Sell is on a 'Down' crossover from my A05 crossover()
+[PASS] all A05 crossovers become signals (alternating long-only)
+[PASS] Buy and Sell alternate, starting with Buy
+[PASS] template state rule: Buy when short MA > long MA
+[PASS] RSI filter: no Buy when RSI >= 70
+[PASS] MACD rule: Buy bars have MACD > signal
+[PASS] RSI rule: Buy bars have RSI just above 30
+[PASS] toy example: Buy on bar 3, Sell on bar 5
+[PASS] back-test return = sell / buy - 1
+
+=== Shiny server (testServer) ===
+[PASS] server: data filtered to the date range
+[PASS] server: MA exists on the first bar (warm-up history)
+[PASS] server: chart renders
+[PASS] server: value box shows the last close
+[PASS] server: weekly time frame has fewer bars
+[PASS] server: short MA >= long MA is rejected with a message
+
+=== Saving example charts (for the report) ===
+saved chart_candlestick_ma_rsi_macd.png 
+saved chart_line_bollinger.png 
+saved chart_area_weekly.png 
+saved chart_ohlc_macd_rule.png 
+
+=== 29 passed, 0 failed ===
